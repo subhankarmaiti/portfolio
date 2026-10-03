@@ -18,6 +18,7 @@ npm run lint     # run oxlint
 | `/`               | Home                                             |
 | `/projects`       | Project list                                     |
 | `/projects/:slug` | Project details                                  |
+| `/projects/:slug/docs/:docSlug` | A project document, rendered from Markdown |
 | `/apps/:slug/*`   | A project's app, hosted inside the site          |
 | `/about`          | About                                            |
 | `/contact`        | Contact                                          |
@@ -38,6 +39,18 @@ app: lazy(() => import('../apps/<name>/MyApp')),
 ```
 
 The app is then served at `/apps/<slug>` and is only downloaded when someone opens it.
+
+To attach a document (a test plan, a write-up), put a Markdown file in `src/content/<name>/` and
+list it in the entry's `docs`:
+
+```ts
+docs: [
+  { slug: 'test-plan', title: 'Manual test plan', load: () => import('../content/<name>/test-plan.md?raw') },
+],
+```
+
+It is served at `/projects/<slug>/docs/<docSlug>` and linked from the project's details page.
+Tables, code blocks and in-page heading links are supported.
 
 ## Personal details
 

@@ -32,6 +32,11 @@ export default function ProjectDetail() {
             Open app
           </Link>
         )}
+        {project.docs?.map((doc) => (
+          <Link key={doc.slug} to={`/projects/${project.slug}/docs/${doc.slug}`} className="button">
+            {doc.title}
+          </Link>
+        ))}
         {project.liveUrl && (
           <a href={project.liveUrl} className="button" target="_blank" rel="noreferrer">
             Live site ↗

@@ -1,5 +1,13 @@
 import { lazy, type ComponentType, type LazyExoticComponent } from 'react'
 
+export type ProjectDoc = {
+  /** Used in the URL: /projects/:slug/docs/:docSlug */
+  slug: string
+  title: string
+  /** Markdown source, loaded on demand */
+  load: () => Promise<{ default: string }>
+}
+
 export type Project = {
   /** Used in the URL: /projects/:slug and /apps/:slug */
   slug: string
@@ -14,11 +22,32 @@ export type Project = {
   liveUrl?: string
   /** App hosted inside this site at /apps/:slug, loaded on demand */
   app?: LazyExoticComponent<ComponentType>
+  /** Markdown pages served at /projects/:slug/docs/:docSlug */
+  docs?: ProjectDoc[]
 }
 
 // Add a project by adding an entry here. To host an app inside the portfolio,
 // put it in src/apps/<name>/ with a default export and point `app` at it.
+// To attach a document, put a Markdown file in src/content/<name>/ and list it in `docs`.
 export const projects: Project[] = [
+  {
+    slug: 'mindvault',
+    title: 'MindVault',
+    summary: 'A private memory assistant for Android that files what you save and helps you find it later.',
+    description: [
+      'You put things into MindVault — notes, photos, documents, receipts, links, things you say — and it works out what they are, files them, and helps you find them or act on them later.',
+      'Everything is stored on the phone and encrypted there. Nothing is uploaded unless you turn on Google Drive backup yourself.',
+    ],
+    tags: ['Android', 'Offline-first', 'Encrypted'],
+    year: 2026,
+    docs: [
+      {
+        slug: 'test-plan',
+        title: 'Manual test plan',
+        load: () => import('../content/mindvault/test-plan.md?raw'),
+      },
+    ],
+  },
   {
     slug: 'counter',
     title: 'Counter',
@@ -55,4 +84,13 @@ export const projects: Project[] = [
 
 export function getProject(slug: string | undefined) {
   return projects.find((project) => project.slug === slug)
+}
+
+export async function loadProjectDoc(slug: string | undefined, docSlug: string | undefined) {
+  const project = getProject(slug)
+  const doc = project?.docs?.find((doc) => doc.slug === docSlug)
+  if (!project || !doc) return null
+
+  const { default: markdown } = await doc.load()
+  return { projectSlug: project.slug, projectTitle: project.title, markdown }
 }

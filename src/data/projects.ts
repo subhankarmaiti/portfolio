@@ -49,6 +49,24 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: 'sms-sense',
+    title: 'SMS Sense',
+    summary: 'An SMS app for Android that sorts your messages and picks out the reminders and spending in them.',
+    description: [
+      'SMS Sense files personal conversations, transactions and promotions into their own folders, so offers never bury a message from a person. It picks out one-time codes, turns bills, journeys and deliveries into reminders, and summarises account activity from bank and card messages.',
+      'It works fully offline. The app has no internet permission, so everything is worked out on the phone and nothing leaves it.',
+    ],
+    tags: ['Android', 'Offline', 'Jetpack Compose'],
+    year: 2026,
+    docs: [
+      {
+        slug: 'tester-guide',
+        title: 'Guide for testers',
+        load: () => import('../content/sms-sense/tester-guide.md?raw'),
+      },
+    ],
+  },
+  {
     slug: 'counter',
     title: 'Counter',
     summary: 'A tiny demo app hosted inside the portfolio.',
